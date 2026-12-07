@@ -52,7 +52,10 @@
                         <div class="pt-5 md-pt-45px contact-form-style-01" data-anime='{ "translateX": [0, 0], "opacity": [0,1], "duration": 600, "delay": 300, "staggervalue": 300, "easing": "easeOutQuad" }'>
                             <h4 class="d-inline-block alt-font fw-600 text-dark-gray ls-minus-1px mb-30px">Join Us</h4>
                             <!-- start contact form -->
-                            <form action="email-templates/contact-form.php" method="post">
+                           <form id="careerForm"
+                                    action="email-templates/career-form.php"
+                                    method="post"
+                                    enctype="multipart/form-data">
                                 <div class="position-relative form-group mb-20px">
                                     <span class="form-icon"><i class="bi bi-emoji-smile"></i></span>
                                     <input type="text" name="firstname" class="form-control required" placeholder="First Name*">
@@ -73,7 +76,8 @@
 
                                  <div class="position-relative form-group mb-0px">
                                     <span class="form-icon"><i class="bi bi-file-earmark-arrow-up"></i></span>
-                                    <input name="resume" type="file" id="resume" class="form-control" accept=".pdf,.doc,.docx">
+                                    <input name="resume" type="file" id="resume" class="form-control"
+                                            accept=".pdf,.doc,.docx" required>
                                 </div>
 
                                 <div class="position-relative form-group form-textarea">
@@ -163,6 +167,52 @@ document.addEventListener("keydown", function(e) {
     });
 })();
 </script>
+
+
+
+<script>
+$(function () {
+    $('#careerForm').on('submit', function (e) {
+        e.preventDefault();
+
+        const form = $(this);
+        const result = form.find('.form-results');
+
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: new FormData(this),
+            processData: false,
+            contentType: false,
+            dataType: 'json',
+
+            beforeSend: function () {
+                result.removeClass(
+                    'd-none alert-success alert-danger'
+                ).addClass('alert alert-info')
+                 .text('Submitting application...');
+            },
+
+            success: function (res) {
+                result.removeClass('alert-info')
+                      .addClass(res.alert)
+                      .text(res.message);
+
+                if (res.alert === 'alert-success') {
+                    form[0].reset();
+                }
+            },
+
+            error: function () {
+                result.removeClass('alert-info')
+                      .addClass('alert alert-danger')
+                      .text('Submission failed. Please try again.');
+            }
+        });
+    });
+});
+</script>
+
 
 <style>
     body {

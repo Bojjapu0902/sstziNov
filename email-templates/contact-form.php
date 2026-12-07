@@ -90,8 +90,8 @@ try {
     $mail->SMTPDebug = 0;
     $mail->Debugoutput = 'html';
 
-    $mail->setFrom($config['username'], 'Pixello9 Website');
-    $mail->addAddress('contact@pixello9.com', 'Pixello9');
+    $mail->setFrom($config['username'], 'SS Tzigane Website');
+    $mail->addAddress('shabari@sstziganeindia.com', 'SS Tzigane India');
     $mail->addReplyTo($email, $name);
 
     $mail->isHTML(true);
